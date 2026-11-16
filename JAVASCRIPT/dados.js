@@ -8,8 +8,8 @@ Monarca.dados = {
     diasAbertos: [1, 2, 3, 4, 5, 6], abre: 7, fecha: 20, almocoInicio: 12, almocoFim: 14
   },
   barbeiros: [
-    { id: 1, nome: 'Pedro Henrique', foto: 'pedroh.jpg', especialidade: 'Cortes navalhados, sociais, barba, visagismo e desondulação' },
-    { id: 2, nome: 'Arthur Oliveira', foto: 'arthuro.jpg', especialidade: 'Cortes Navalhados, sociais e barba' }
+    { id: 1, nome: 'Pedro Henrique', foto: 'pedro.jpg', especialidade: 'Cortes navalhados, sociais, barba, visagismo e desondulação' },
+    { id: 2, nome: 'Arthur Oliveira', foto: 'arthur.jpg', especialidade: 'Cortes Navalhados, sociais e barba' }
   ],
   servicos: [
     { id: 's1', nome: 'Corte Social', categoria: 'social', duracao: 40, preco: 40, img: 'social.jpg', desc: 'Corte clássico, alinhado e discreto.' },
