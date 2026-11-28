@@ -10,18 +10,67 @@
     <link rel="stylesheet" href="../CSS/paginas.css">
     <script src="../JAVASCRIPT/tema.js"></script>
     <title>Meu perfil | Monarca Barber</title>
-    <meta name="description" content="Meu perfil no Monarca Barber.">
+    <meta name="description" content="Atualize sua foto, seus dados e sua senha na Monarca Barber.">
 </head>
 <body data-pagina="perfil" data-protegida="1">
-    <main class="vazio">
+    <main class="coluna">
         <h1>Meu Perfil</h1>
-        <p class="suave" style="margin: 14px 0 20px;">Esta tela será montada na próxima etapa.</p>
-        <a class="bnt" href="index.html">Voltar ao Início</a>
+        <p class="suave">Atualize sua foto, seus dados e sua senha.</p>
+
+        <!-- Foto: a escolha salva na hora e o resultado já aparece aqui -->
+        <section class="bloco-perfil centro">
+            <h2>Foto de perfil</h2>
+            <div class="avatar-grande" id="foto-perfil"></div>
+            <input type="file" id="arquivo-foto" accept="image/jpeg,image/png,image/webp" hidden>
+            <div class="botoes-linha">
+                <button class="btn btn-pequeno" id="btn-foto" type="button">Escolher foto</button>
+                <button class="btn btn-contorno btn-pequeno" id="btn-remover-foto" type="button" hidden>Remover foto</button>
+            </div>
+        </section>
+
+        <!-- Dados pessoais: nome, e-mail e telefone -->
+        <section class="bloco-perfil centro">
+            <h2>Dados pessoais</h2>
+            <form id="form-dados" novalidate>
+                <div class="grupo"><label for="p-nome">Nome</label><input id="p-nome" data-regra="nome" autocomplete="name"><span class="erro"></span></div>
+                <div class="grupo"><label for="p-email">E-mail</label><input id="p-email" type="email" data-regra="email" autocomplete="email"><span class="erro"></span></div>
+                <div class="grupo"><label for="p-telefone">Telefone</label><input id="p-telefone" data-regra="telefone" inputmode="numeric" placeholder="(83) 9 9999-9999"><span class="erro"></span></div>
+                <button class="btn" type="submit">Salvar alterações</button>
+            </form>
+        </section>
+
+        <!-- Alterar senha: pede a senha atual por segurança -->
+        <section class="bloco-perfil centro">
+            <h2>Alterar senha</h2>
+            <form id="form-senha" novalidate>
+                <div class="grupo"><label for="s-atual">Senha atual</label>
+                    <div class="campo-senha"><input id="s-atual" type="password" autocomplete="current-password"><button class="ver-senha" type="button" aria-label="Mostrar ou ocultar senha">👁</button></div>
+                    <span class="erro"></span></div>
+                <div class="grupo"><label for="s-nova">Nova senha</label>
+                    <div class="campo-senha"><input id="s-nova" type="password" data-regra="senha" autocomplete="new-password"><button class="ver-senha" type="button" aria-label="Mostrar ou ocultar senha">👁</button></div>
+                    <span class="erro"></span></div>
+                <div class="grupo"><label for="s-confirma">Confirmar nova senha</label>
+                    <div class="campo-senha"><input id="s-confirma" type="password" data-regra="confirma" autocomplete="new-password"><button class="ver-senha" type="button" aria-label="Mostrar ou ocultar senha">👁</button></div>
+                    <span class="erro"></span></div>
+                <button class="btn" type="submit">Alterar senha</button>
+            </form>
+        </section>
+
+        <!-- Final da página: trocar de conta e, logo abaixo, sair da conta -->
+        <section class="bloco-perfil centro">
+            <h2>Conta</h2>
+            <div class="botoes-conta">
+                <button class="btn btn-contorno" id="btn-trocar-conta" type="button">Trocar de conta</button>
+                <p class="suave">Sai desta conta e abre o login para entrar com outra.</p>
+                <button class="btn btn-vinho" id="btn-sair-conta" type="button">Sair da conta</button>
+            </div>
+        </section>
     </main>
     <script src="../JAVASCRIPT/armazenamento.js"></script>
     <script src="../JAVASCRIPT/dados.js"></script>
     <script src="../JAVASCRIPT/auth.js"></script>
     <script src="../JAVASCRIPT/topo.js"></script>
     <script src="../JAVASCRIPT/nav.js"></script>
+    <script src="../JAVASCRIPT/perfil.js"></script>
 </body>
 </html>

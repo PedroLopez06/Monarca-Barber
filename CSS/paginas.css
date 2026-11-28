@@ -104,3 +104,16 @@ form .btn{width:100%;margin-top:18px}
 .topo-cartao{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;text-transform:capitalize}
 .acoes-cartao{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .contador{display:inline-block;min-width:22px;margin-left:6px;padding:0 7px;border-radius:12px;background:var(--fundo2);color:var(--texto);font-size:.8rem}
+
+/* PERFIL: blocos (foto, dados, senha, conta) empilhados na coluna central */
+.bloco-perfil{margin-top:18px;padding:22px;background:var(--superficie);border:1px solid var(--borda);border-radius:20px}
+/* Foto redonda grande: mostra a imagem ou a inicial do nome */
+.avatar-grande{display:grid;place-items:center;width:120px;height:120px;margin:0 auto 16px;border-radius:50%;border:3px solid var(--dourado);background:var(--fundo2);color:var(--dourado);font:700 2.6rem 'Playfair Display',Georgia,serif;overflow:hidden}
+.avatar-grande img{width:100%;height:100%;object-fit:cover}
+/* Botões lado a lado (o botão com "hidden" some mesmo tendo display próprio) */
+.botoes-linha{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.botoes-linha [hidden]{display:none}
+/* Trocar de conta e sair: um embaixo do outro, largura total */
+.botoes-conta{display:grid;gap:12px}
+.botoes-conta .btn{width:100%}
+.botoes-conta p{font-size:.9rem;margin-bottom:6px}

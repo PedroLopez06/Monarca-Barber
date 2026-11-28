@@ -12,7 +12,7 @@ Monarca.hash = async function (texto) {
 Monarca.garantirDemo = async function () {
   Monarca.criarHistoricoDemo();
   const usuarios = Monarca.ler('monarca_users', []);
-  if (usuarios.some(u => u.email === 'demo@monarca.com')) return;
+  if (usuarios.some(u => u.id === 'demo')) return;   // pelo id: se o demo trocar de e-mail no perfil, não cria outro
   usuarios.push({ id: 'demo', nome: 'Cliente Demo', email: 'demo@monarca.com', telefone: '(83) 9 9999-9999',
     senhaHash: await Monarca.hash('Demo@123'), criadoEm: new Date().toISOString() });
   Monarca.salvar('monarca_users', usuarios);

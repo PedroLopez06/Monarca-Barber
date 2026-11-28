@@ -23,6 +23,11 @@ Monarca.sair = function () {
   try { localStorage.removeItem('monarca_session'); } catch (e) {}
   location.href = 'index.html';
 };
+// Trocar de conta: encerra a sessão e abre o login para entrar com outra conta
+Monarca.trocarConta = function () {
+  try { localStorage.removeItem('monarca_session'); } catch (e) {}
+  location.href = 'login.html';
+};
 // Evita injetar HTML digitado pelo usuário
 Monarca.escapar = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 Monarca.moeda = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -31,4 +36,8 @@ Monarca.aviso = function (msg) {
   el.className = 'aviso'; el.setAttribute('role', 'status'); el.textContent = msg;
   document.body.appendChild(el);
   setTimeout(() => el.remove(), 3000);
+};
+// Conteúdo do avatar: a foto do usuário (se tiver) ou a inicial do nome
+Monarca.conteudoAvatar = function (usuario) {
+  return usuario.foto ? '<img src="' + usuario.foto + '" alt="">' : Monarca.escapar(usuario.nome[0].toUpperCase());
 };

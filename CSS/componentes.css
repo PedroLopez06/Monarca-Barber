@@ -25,7 +25,8 @@
 /* Botão do usuário em formato de pílula (com avatar) */
 .pilula{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:4px 18px 4px 6px;border-radius:30px;border:1px solid var(--borda);background:var(--superficie);color:var(--texto);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
 .pilula:hover{border-color:var(--dourado)}
-.avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--dourado);color:#1A1306;font-weight:700}
+.avatar{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--dourado);color:#1A1306;font-weight:700;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
 .dropdown{position:relative}
 .dropdown-lista{display:none;position:absolute;right:0;top:100%;margin-top:8px;min-width:170px;background:var(--superficie);border:1px solid var(--borda);border-radius:12px;box-shadow:var(--sombra);overflow:hidden}
 .dropdown.aberto .dropdown-lista{display:block}

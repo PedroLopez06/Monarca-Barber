@@ -9,14 +9,23 @@ document.addEventListener('DOMContentLoaded', function () {
     return;
   }
 
+  // Conteúdo do botão do usuário: avatar (foto ou inicial) + primeiro nome
+  function conteudoBotao(u) {
+    return '<span class="avatar">' + Monarca.conteudoAvatar(u) + '</span>' + Monarca.escapar(u.nome.split(' ')[0]) + ' ▾';
+  }
+  // O perfil chama esta função depois de salvar, para o topo mostrar a foto e o nome novos
+  Monarca.atualizarTopo = function () {
+    const atual = Monarca.usuarioAtual(), botao = document.getElementById('btn-user');
+    if (atual && botao) botao.innerHTML = conteudoBotao(atual);
+  };
+
   // Botão da direita: "Entrar" para visitante, nome com menu para quem está logado
   let botaoUsuario = '';
   if (!corpo.dataset.login) {
     if (usuario) {
-      const primeiroNome = Monarca.escapar(usuario.nome.split(' ')[0]);
       botaoUsuario = `
         <div class="dropdown">
-          <button class="pilula" id="btn-user"><span class="avatar">${primeiroNome[0]}</span>${primeiroNome} ▾</button>
+          <button class="pilula" id="btn-user">${conteudoBotao(usuario)}</button>
           <div class="dropdown-lista">
             <a href="agendamentos.html">Agendamentos</a>
             <a href="perfil.html">Perfil</a>
